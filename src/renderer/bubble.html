@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Islet bubble</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="bubble.css">
+</head>
+<body>
+  <div class="bubble" id="bubble" data-placement="below">
+    <p class="phrase" id="translation-text"></p>
+    <div class="actions">
+      <span class="label"><span class="chip" id="target-short"></span><span id="target-name"></span></span>
+      <button class="button" type="button" id="replace">Replace</button>
+    </div>
+  </div>
+  <script type="module" src="bubble.js"></script>
+</body>
+</html>

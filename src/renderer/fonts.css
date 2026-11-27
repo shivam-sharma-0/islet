@@ -1,0 +1,10 @@
+@font-face { font-family: "Nunito Variable"; src: url("fonts/nunito.woff2") format("woff2-variations"); font-weight: 200 1000; font-display: block; }
+@font-face { font-family: "Inter Variable"; src: url("fonts/inter.woff2") format("woff2-variations"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Plus Jakarta Sans Variable"; src: url("fonts/plus-jakarta-sans.woff2") format("woff2-variations"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Manrope Variable"; src: url("fonts/manrope.woff2") format("woff2-variations"); font-weight: 200 800; font-display: block; }
+
+:root { --font: "Nunito Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+:root[data-font="inter"] { --font: "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+:root[data-font="jakarta"] { --font: "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif; }
+:root[data-font="manrope"] { --font: "Manrope Variable", "Segoe UI", system-ui, sans-serif; }
+:root[data-font="system"] { --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ad8ff"/>
+      <stop offset="1" stop-color="#b9a2ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lift" x="-20%" y="-40%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#2a1d5c" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#tile)"/>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#shine)"/>
+  <rect x="72" y="186" width="368" height="140" rx="70" fill="#0b0b10" filter="url(#lift)"/>
+  <rect x="196" y="224" width="34" height="64" rx="17" fill="#ffffff"/>
+  <rect x="282" y="224" width="34" height="64" rx="17" fill="#ffffff"/>
+  <circle cx="380" cy="256" r="14" fill="#8fd0ff"/>
+</svg>

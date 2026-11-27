@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Islet</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="i-translate" viewBox="0 0 24 24"><path class="icon" d="M4 5h9M8.5 3v2M6 5c0 4 2.5 7 6 8.5M11 5c-.5 3.5-3 6.5-7 8.5M13 21l4.5-10L22 21M14.5 17.5h6"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path class="icon" d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path class="icon" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path class="icon" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle class="icon" cx="12" cy="12" r="3"/><path class="icon" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-agents" viewBox="0 0 24 24"><rect class="icon" x="3" y="4.5" width="18" height="15" rx="3.5"/><path class="icon" d="M7.5 10l2.75 2.25L7.5 14.5M13 14.5h3.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path class="icon" d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle class="icon" cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path class="icon" d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="icon thick" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 512 512">
+      <defs><linearGradient id="logo-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ad8ff"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>
+      <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#logo-tile)"/>
+      <rect x="72" y="186" width="368" height="140" rx="70" fill="#0b0b10"/>
+      <rect x="196" y="224" width="34" height="64" rx="17" fill="#ffffff"/>
+      <rect x="282" y="224" width="34" height="64" rx="17" fill="#ffffff"/>
+      <circle cx="380" cy="256" r="14" fill="#8fd0ff"/>
+    </symbol>
+  </svg>
+
+  <div class="island" id="island" data-layer="compact" aria-label="Islet">
+    <div class="layer compact" id="layer-compact">
+      <span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span>
+      <span class="pills">
+        <span class="pill translate" title="Translation"><svg><use href="#i-translate"/></svg></span>
+        <span class="pill notes" id="notes-pill" title="Notes"><svg><use href="#i-notes"/></svg></span>
+        <span class="pill agent" id="claude-pill" data-source="claude" hidden><svg><use href="#i-claude"/></svg></span>
+        <span class="pill agent codex" id="codex-pill" data-source="codex" hidden><svg><use href="#i-codex"/></svg></span>
+        <span class="pill reads" id="reads-pill" hidden><svg><use href="#i-eye"/></svg></span>
+      </span>
+    </div>
+
+    <div class="layer panel" id="layer-panel">
+      <div class="topbar">
+        <div class="tabs">
+          <button class="tab" type="button" data-page="home" title="Home" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+          <button class="tab" type="button" data-page="translation" title="Translation" aria-label="Translation"><svg><use href="#i-translate"/></svg></button>
+          <button class="tab" type="button" data-page="agents" title="Sessions" aria-label="Sessions"><svg><use href="#i-agents"/></svg></button>
+          <button class="tab" type="button" data-page="notes" title="Notes" aria-label="Notes"><svg><use href="#i-notes"/></svg></button>
+          <button class="tab" type="button" data-page="features" title="Features" aria-label="Features"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <span class="face large" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span>
+        <button class="tab" type="button" data-page="settings" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      </div>
+
+      <section class="page" data-page="home">
+        <article class="card">
+          <div class="card-head">
+            <span class="badge translate"><svg><use href="#i-translate"/></svg></span>
+            <div class="card-title">
+              <strong>Translation</strong>
+              <span id="language-pair"></span>
+            </div>
+            <span class="state" id="translation-state"></span>
+          </div>
+          <p class="last" id="last-translation"></p>
+          <p class="last-original" id="last-original"></p>
+          <div class="card-actions">
+            <button class="button quiet" type="button" id="toggle-translation"></button>
+            <button class="button quiet" type="button" id="open-phrases">My phrases</button>
+            <button class="button quiet" type="button" data-go="settings">Languages</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" data-page="translation">
+        <article class="card">
+          <div class="card-head">
+            <span class="badge translate"><svg><use href="#i-translate"/></svg></span>
+            <strong>Recent sentences</strong>
+          </div>
+          <ul class="history" id="history"></ul>
+        </article>
+      </section>
+
+      <section class="page" data-page="agents" id="agents">
+        <div class="grant" id="reads-grant" hidden>
+          <svg aria-hidden="true"><use href="#i-eye"/></svg>
+          <span id="reads-grant-text"></span>
+          <button class="link" type="button" id="reads-stop">Stop</button>
+        </div>
+        <article class="card" id="session-list">
+          <div class="card-head">
+            <span class="badge agent-list"><svg><use href="#i-agents"/></svg></span>
+            <div class="card-title">
+              <strong>Sessions</strong>
+              <span id="sessions-summary"></span>
+            </div>
+          </div>
+          <ul class="sessions" id="sessions"></ul>
+          <div class="sessions-empty" id="sessions-empty" hidden>
+            <p id="sessions-empty-text"></p>
+            <button class="button quiet" type="button" id="sessions-connect" data-go="settings">Open settings</button>
+          </div>
+        </article>
+        <article class="card chat" id="chat" hidden>
+          <div class="chat-head">
+            <button class="tab back" type="button" id="chat-back" title="All sessions" aria-label="All sessions"><svg><use href="#i-back"/></svg></button>
+            <svg class="mark" id="chat-mark" aria-hidden="true"><use href="#i-claude"/></svg>
+            <div class="card-title">
+              <strong id="chat-project"></strong>
+              <span id="chat-meta"></span>
+            </div>
+            <span class="status" id="chat-status"></span>
+          </div>
+          <div class="chat-log" id="chat-log"></div>
+          <p class="chat-closed" id="chat-closed" hidden></p>
+          <div class="chat-reply" id="chat-reply" hidden>
+            <form class="chat-reply-form" id="chat-reply-form">
+              <input id="chat-reply-input" maxlength="4000" autocomplete="off" spellcheck="false" aria-label="Reply">
+              <button class="button" type="submit">Send</button>
+            </form>
+            <div class="chat-wait"><span id="chat-wait"></span><button class="link" type="button" id="chat-release">Let it finish</button></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" data-page="notes" id="notes">
+        <article class="card">
+          <div class="card-head">
+            <span class="badge notes"><svg><use href="#i-notes"/></svg></span>
+            <div class="card-title">
+              <strong>Notes</strong>
+              <span id="notes-summary"></span>
+            </div>
+          </div>
+          <textarea class="note-input" id="note-input" rows="1" maxlength="4000" placeholder="Write a note…" spellcheck="false" aria-label="New note"></textarea>
+          <p class="note-hint" id="note-hint"></p>
+          <ul class="note-list" id="notes-list"></ul>
+        </article>
+      </section>
+
+      <section class="page" data-page="features">
+        <article class="card">
+          <div class="card-head"><strong>Features</strong></div>
+          <div class="feature-grid">
+            <button class="feature" type="button" data-go="translation"><span class="pill translate"><svg><use href="#i-translate"/></svg></span><span class="feature-name">Translation</span><small>On</small></button>
+            <button class="feature" type="button" data-go="notes"><span class="pill notes"><svg><use href="#i-notes"/></svg></span><span class="feature-name">Quick notes</span><small>On</small></button>
+          </div>
+        </article>
+      </section>
+
+      <section class="page settings scroll" data-page="settings" id="settings">
+        <article class="card">
+          <div class="row">
+            <div class="row-text"><strong>Translation</strong><span>Turn what you type into simple, everyday language</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="translation" aria-label="Translation"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Languages</strong><span>What you type, and what you want to see</span></div>
+            <div class="language-pair">
+              <span class="select"><select data-setting="sourceLanguage" data-catalogue="sources" aria-label="Translate from"></select></span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="select"><select data-setting="targetLanguage" data-catalogue="targets" aria-label="Translate to"></select></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Show translation in</strong></div>
+            <div class="segmented" data-setting="showIn" role="group" aria-label="Show translation in">
+              <button type="button" data-value="island" aria-pressed="false">Island</button>
+              <button type="button" data-value="box" aria-pressed="false">Under box</button>
+              <button type="button" data-value="both" aria-pressed="false">Both</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Ctrl+Enter: replace &amp; send</strong><span>Ctrl+Enter sends the translation. Enter alone sends what you typed.</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="replaceOnCtrlEnter" aria-label="Ctrl+Enter: replace and send"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Improve what I write</strong><span>When you already type in the target language, suggest a more natural way to say it</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="improveWriting" aria-label="Improve what I write"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Save phrases for practice</strong><span>Keeps every sentence and its translation</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="savePhrases" aria-label="Save phrases for practice"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Font</strong><span>How the island's text looks</span></div>
+            <span class="select">
+              <select data-setting="font" aria-label="Font">
+                <option value="nunito">Nunito</option>
+                <option value="inter">Inter</option>
+                <option value="jakarta">Plus Jakarta Sans</option>
+                <option value="manrope">Manrope</option>
+                <option value="system">System (Segoe UI)</option>
+              </select>
+            </span>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Hide when idle</strong><span>Tucks away after a moment. Hover the top of the screen to bring it back.</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="autoHide" aria-label="Hide when idle"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Start with Windows</strong></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="startWithWindows" aria-label="Start with Windows"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong><svg class="mark claude" aria-hidden="true"><use href="#i-claude"/></svg>Claude Code approvals</strong><span id="claude-status"></span></div>
+            <button class="button quiet" type="button" id="claude-toggle">Connect</button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong><svg class="mark codex" aria-hidden="true"><use href="#i-codex"/></svg>Codex approvals</strong><span id="codex-status"></span></div>
+            <button class="button quiet" type="button" id="codex-toggle">Connect</button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Reply from the island</strong><span>When Claude or Codex finishes, it waits a few seconds so you can answer here</span></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-setting="replyFromIsland" aria-label="Reply from the island"></button>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Wait for my reply</strong><span>How long Claude or Codex waits after finishing. Typing in VS Code or a terminal ends the wait at once.</span></div>
+            <span class="select">
+              <select data-setting="replyWait" aria-label="Wait for my reply">
+                <option value="short">10 seconds</option>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+              </select>
+            </span>
+          </div>
+          <div class="row">
+            <div class="row-text"><strong>Groq API key</strong><span class="key" id="api-key-hint"></span></div>
+            <button class="button quiet" type="button" id="api-key-change">Change</button>
+          </div>
+          <form class="key-form" id="api-key-form" hidden>
+            <input id="api-key-input" type="password" placeholder="Paste key (gsk_…)" autocomplete="off" spellcheck="false" aria-label="Groq API key">
+            <button class="button" type="submit">Save</button>
+          </form>
+          <div class="about">
+            <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+            <strong id="app-name"></strong>
+            <span id="app-version"></span>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div class="layer live" id="layer-live" aria-live="polite">
+      <p class="label"><span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span><span class="chip" id="target-short"></span><span id="target-name"></span></p>
+      <p class="phrase" id="translation-text"></p>
+      <p class="original" id="original"></p>
+      <div class="actions">
+        <span class="hint" id="hint"></span>
+        <button class="button" type="button" id="replace">Replace</button>
+      </div>
+    </div>
+
+    <div class="layer approval" id="layer-approval" role="alertdialog" aria-labelledby="approval-title">
+      <div class="approval-head">
+        <span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span>
+        <div class="approval-title">
+          <strong id="approval-title"></strong>
+          <span id="approval-meta"></span>
+        </div>
+        <span class="queue" id="approval-queue"></span>
+      </div>
+      <div id="approval-single">
+        <p class="approval-why" id="approval-why"></p>
+        <pre class="approval-command" id="approval-command"></pre>
+        <pre class="approval-preview" id="approval-preview" hidden></pre>
+        <div class="approval-options" id="approval-options"></div>
+        <form class="approval-note" id="approval-note" hidden>
+          <input id="approval-note-input" maxlength="1000" autocomplete="off" spellcheck="false" aria-label="Note">
+          <button class="button" type="submit">Send</button>
+        </form>
+        <div class="approval-actions">
+          <button class="button quiet" type="button" id="approval-note-toggle">Deny with note</button>
+          <span class="approval-buttons">
+            <button class="button quiet" type="button" id="approval-deny">Deny</button>
+            <button class="button allow" type="button" id="approval-allow">Allow</button>
+          </span>
+        </div>
+      </div>
+      <div id="approval-list" hidden>
+        <ul class="approval-items" id="approval-items"></ul>
+        <div class="approval-actions">
+          <button class="button quiet" type="button" id="approval-deny-all">Deny all</button>
+          <button class="button allow" type="button" id="approval-allow-all">Allow all</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer question" id="layer-question" role="dialog" aria-labelledby="question-title">
+      <div class="approval-head">
+        <span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span>
+        <div class="approval-title">
+          <strong id="question-title"></strong>
+          <span id="question-meta"></span>
+        </div>
+      </div>
+      <form id="question-form">
+        <div class="question-list" id="question-list"></div>
+        <div class="approval-actions">
+          <button class="button quiet" type="button" id="question-hand-back">Answer in VS Code</button>
+          <button class="button allow" type="submit" id="question-send" disabled>Send answers</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="layer notice" id="layer-notice" role="status">
+      <span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span>
+      <div class="notice-text">
+        <strong id="notice-title"></strong>
+        <span id="notice-preview"></span>
+      </div>
+      <svg class="notice-mark mark" id="notice-mark" aria-hidden="true"><use href="#i-claude"/></svg>
+      <span class="notice-reply" id="notice-reply">Reply</span>
+    </div>
+
+    <div class="layer done" id="layer-done">
+      <span class="face" aria-hidden="true"><i class="eye"></i><i class="eye"></i></span><span id="done-label">Replaced</span>
+      <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+
+  <script type="module" src="island.js"></script>
+</body>
+</html>

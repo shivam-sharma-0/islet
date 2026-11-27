@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island v2 — Design Preview</title>
+<style>
+  :root {
+    --island: #000;
+    --card: #131317;
+    --card-line: rgba(255, 255, 255, 0.07);
+    --raised: #1d1d23;
+    --rim: rgba(255, 255, 255, 0.12);
+    --text: #f5f5f7;
+    --muted: #8e8e98;
+    --translate: #8fd0ff;
+    --music: #6ee39b;
+    --notes: #ffcb6b;
+    --timer: #b9a2ff;
+    --ink: #071a26;
+    --spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+
+  body {
+    overflow: hidden;
+    font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 650px at 15% 115%, #34468f 0%, transparent 60%),
+      radial-gradient(900px 600px at 95% -15%, #6a3a78 0%, transparent 55%),
+      linear-gradient(160deg, #151b35, #0a0e1d);
+  }
+
+  body.light {
+    background:
+      radial-gradient(1100px 650px at 15% 115%, #bcd3ff 0%, transparent 60%),
+      radial-gradient(900px 600px at 95% -15%, #ffd2e6 0%, transparent 55%),
+      linear-gradient(160deg, #eef2ff, #f8f4ff);
+  }
+
+  .island {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    z-index: 20;
+    overflow: hidden;
+    width: var(--w, 132px);
+    height: var(--h, 30px);
+    border-radius: 15px;
+    background: var(--island);
+    box-shadow: 0 0 0 1px var(--rim), 0 8px 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: width 0.5s var(--spring), height 0.5s var(--spring), border-radius 0.45s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .island:not(.open):hover { transform: translateX(-50%) scale(1.04); }
+  .island.open { border-radius: 24px; cursor: default; }
+
+  .layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s var(--ease), visibility 0s linear 0.15s;
+  }
+
+  .layer.active { opacity: 1; visibility: visible; transition: opacity 0.25s var(--ease) 0.15s, visibility 0s; }
+
+  .compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--w, 132px);
+    height: 30px;
+    padding: 0 9px 0 10px;
+  }
+
+  .compact.active { transition: opacity 0.2s var(--ease) 0.1s, visibility 0s; }
+
+  .status { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--translate); box-shadow: 0 0 0 3px rgba(143, 208, 255, 0.16); animation: pulse 2.4s ease-in-out infinite; }
+  .status.paused .dot { background: #55555e; box-shadow: none; animation: none; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(143, 208, 255, 0.05); } }
+
+  .pills { display: flex; gap: 4px; }
+
+  .pill {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 16px;
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--c);
+  }
+
+  .pill svg { width: 11px; height: 11px; }
+  .pill.soon { display: none; }
+  body.future .pill.soon { display: grid; }
+
+  .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .panel { width: 560px; padding: 10px 12px 12px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; height: 30px; margin-bottom: 8px; }
+
+  .tabs, .tools { display: flex; gap: 4px; }
+
+  .tab {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .tab svg { width: 15px; height: 15px; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); background: var(--raised); }
+
+  .cards { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+
+  .card { padding: 14px; border: 1px solid var(--card-line); border-radius: 18px; background: var(--card); }
+
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .card-head .badge { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; color: var(--ink); background: var(--translate); }
+  .card-head .badge svg { width: 13px; height: 13px; }
+  .card-head strong { font-size: 13.5px; }
+  .state { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #062a17; background: var(--music); }
+  .state.off { color: var(--muted); background: var(--raised); }
+
+  .last { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+  .last-original { margin: 3px 0 0; overflow: hidden; font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+
+  .card-actions { display: flex; gap: 6px; margin-top: 12px; }
+
+  .button { padding: 6px 13px; border: 0; border-radius: 999px; font: 600 12px "Segoe UI", sans-serif; color: var(--ink); background: var(--translate); cursor: pointer; }
+  .button.quiet { color: var(--text); background: var(--raised); }
+  .button:active { transform: scale(0.96); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    font-weight: 600;
+    background: #17171c;
+  }
+
+  .feature .pill { width: 24px; height: 20px; border-radius: 7px; }
+  .feature .pill svg { width: 13px; height: 13px; }
+  .feature small { margin-left: auto; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .feature.is-soon { color: var(--muted); }
+  .feature.is-soon .pill { opacity: 0.45; }
+
+  .live { width: 420px; padding: 14px 18px; }
+  .label { display: flex; align-items: center; gap: 7px; margin: 0 0 5px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .chip { padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; color: var(--ink); background: var(--translate); }
+  .english { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.35; transition: color 0.2s var(--ease); }
+  .english.stale { color: var(--muted); }
+  .original { margin: 4px 0 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .hint { font-size: 11.5px; color: var(--muted); }
+
+  .listening { display: inline-flex; gap: 5px; padding: 7px 0; }
+  .listening i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s ease-in-out infinite; }
+  .listening i:nth-child(2) { animation-delay: 0.15s; }
+  .listening i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce { 50% { opacity: 1; transform: translateY(-3px); } 0%, 100% { opacity: 0.3; } }
+
+  .done { display: flex; align-items: center; justify-content: center; gap: 7px; width: 160px; height: 30px; font-size: 12.5px; font-weight: 600; }
+  .done i { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; color: #06261a; background: var(--music); }
+  .done svg { width: 10px; height: 10px; }
+
+  .chat {
+    position: fixed;
+    top: 56%;
+    left: 50%;
+    width: min(520px, calc(100vw - 32px));
+    color: #1d1d22;
+    border-radius: 16px;
+    background: #f7f7f9;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -50%);
+  }
+
+  .chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #e6e6ea; font-weight: 600; }
+  .avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; color: #fff; background: #5b6cff; }
+  .messages { display: grid; gap: 8px; padding: 16px; }
+  .msg { max-width: 75%; padding: 8px 12px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+  .msg.me { justify-self: end; color: #fff; background: #5b6cff; }
+  .composer { padding: 0 16px 16px; }
+  .input { min-height: 42px; padding: 10px 14px; border: 1px solid #d9d9e0; border-radius: 12px; background: #fff; }
+  .input:empty::before { content: "Type a message"; color: #9a9aa4; }
+
+  .dock {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: rgba(17, 17, 20, 0.75);
+    backdrop-filter: blur(12px);
+    transform: translateX(-50%);
+  }
+
+  .dock .caption { align-self: center; padding: 0 8px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-translate" viewBox="0 0 24 24"><path class="icon" d="M4 5h9M8.5 3v2M6 5c0 4 2.5 7 6 8.5M11 5c-.5 3.5-3 6.5-7 8.5M13 21l4.5-10L22 21M14.5 17.5h6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path class="icon" d="M9 18V5l11-2v13"/><circle class="icon" cx="6" cy="18" r="3"/><circle class="icon" cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path class="icon" d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle class="icon" cx="12" cy="13" r="8"/><path class="icon" d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path class="icon" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path class="icon" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle class="icon" cx="12" cy="12" r="3"/><path class="icon" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="icon" stroke-width="3" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <div class="island" id="island">
+    <div class="layer compact active" id="compact">
+      <span class="status" id="status"><span class="dot"></span>EN</span>
+      <span class="pills">
+        <span class="pill" style="--c: var(--translate)"><svg><use href="#i-translate"/></svg></span>
+        <span class="pill soon" style="--c: var(--music)"><svg><use href="#i-music"/></svg></span>
+        <span class="pill soon" style="--c: var(--notes)"><svg><use href="#i-notes"/></svg></span>
+        <span class="pill soon" style="--c: var(--timer)"><svg><use href="#i-timer"/></svg></span>
+      </span>
+    </div>
+
+    <div class="layer panel" id="home">
+      <div class="topbar">
+        <div class="tabs">
+          <button class="tab active" type="button" title="Home"><svg><use href="#i-home"/></svg></button>
+          <button class="tab" type="button" title="Translation"><svg><use href="#i-translate"/></svg></button>
+          <button class="tab" type="button" title="Add feature"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="tools">
+          <button class="tab" type="button" title="Settings"><svg><use href="#i-gear"/></svg></button>
+        </div>
+      </div>
+      <div class="cards">
+        <section class="card">
+          <div class="card-head">
+            <span class="badge"><svg><use href="#i-translate"/></svg></span>
+            <strong>Translation</strong>
+            <span class="state" id="state">On</span>
+          </div>
+          <p class="last">I'll be a little late. There's a lot of traffic.</p>
+          <p class="last-original">mai thoda late ho jaunga traffic bahut hai</p>
+          <div class="card-actions">
+            <button class="button quiet" type="button" data-action="pause">Pause</button>
+            <button class="button quiet" type="button">My phrases</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="grid">
+            <div class="feature"><span class="pill" style="--c: var(--translate)"><svg><use href="#i-translate"/></svg></span>Translate</div>
+            <div class="feature is-soon"><span class="pill" style="--c: var(--music)"><svg><use href="#i-music"/></svg></span>Music<small>Soon</small></div>
+            <div class="feature is-soon"><span class="pill" style="--c: var(--notes)"><svg><use href="#i-notes"/></svg></span>Notes<small>Soon</small></div>
+            <div class="feature is-soon"><span class="pill" style="--c: var(--timer)"><svg><use href="#i-timer"/></svg></span>Timer<small>Soon</small></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="layer live" id="live">
+      <p class="label"><span class="chip">EN</span>English</p>
+      <p class="english" id="english"></p>
+      <p class="original" id="original"></p>
+      <div class="actions">
+        <span class="hint">Tap Replace to use it</span>
+        <button class="button" type="button" data-action="replace">Replace</button>
+      </div>
+    </div>
+
+    <div class="layer done" id="done"><i><svg><use href="#i-check"/></svg></i>Replaced</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><span class="avatar">R</span>Rahul (Team Lead)</div>
+    <div class="messages">
+      <div class="msg">Standup 10 baje hai, aa rahe ho?</div>
+      <div class="msg me">Yes, joining</div>
+    </div>
+    <div class="composer"><div class="input" id="input"></div></div>
+  </div>
+
+  <nav class="dock">
+    <span class="caption">Design preview</span>
+    <button class="button" type="button" data-action="demo">Type Hinglish</button>
+    <button class="button quiet" type="button" data-action="home">Open island</button>
+    <button class="button quiet" type="button" data-action="future">Show future features</button>
+    <button class="button quiet" type="button" data-action="wallpaper">Light wallpaper</button>
+  </nav>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const island = $('#island');
+  const layers = { compact: $('#compact'), home: $('#home'), live: $('#live'), done: $('#done') };
+  const state = { layer: 'compact', english: null, typing: false };
+
+  const demo = {
+    text: 'mai thoda late ho jaunga traffic bahut hai',
+    listenFrom: 'mai thoda',
+    steps: {
+      'mai thoda late ho ja': "I'm running a little late.",
+      'mai thoda late ho jaunga traffic bahut': "I'll be a little late, there's a lot of traffic.",
+      'mai thoda late ho jaunga traffic bahut hai': "I'll be a little late. There's a lot of traffic.",
+    },
+  };
+
+  function compactWidth() {
+    return document.body.classList.contains('future') ? 168 : 100;
+  }
+
+  function show(name) {
+    state.layer = name;
+    for (const [key, layer] of Object.entries(layers)) layer.classList.toggle('active', key === name);
+    island.classList.toggle('open', name === 'home' || name === 'live');
+    const layer = layers[name];
+    const width = name === 'compact' ? compactWidth() : layer.offsetWidth;
+    island.style.setProperty('--w', `${width}px`);
+    island.style.setProperty('--h', `${name === 'compact' ? 30 : layer.offsetHeight}px`);
+  }
+
+  function setEnglish(english, original, fresh) {
+    const target = $('#english');
+    if (english) target.textContent = english;
+    else target.innerHTML = '<span class="listening"><i></i><i></i><i></i></span>';
+    target.classList.toggle('stale', !fresh);
+    $('#original').textContent = original;
+    show('live');
+  }
+
+  async function replace() {
+    if (!state.english) return;
+    $('#input').textContent = state.english;
+    state.english = null;
+    show('done');
+    await sleep(1300);
+    if (state.layer === 'done') show('compact');
+  }
+
+  async function runDemo() {
+    if (state.typing) return;
+    state.typing = true;
+    show('compact');
+    for (let i = 1; i <= demo.text.length; i++) {
+      const current = demo.text.slice(0, i);
+      $('#input').textContent = current;
+      if (current === demo.listenFrom) setEnglish(null, current, false);
+      if (demo.steps[current]) {
+        state.english = demo.steps[current];
+        setEnglish(state.english, current, true);
+      } else if (state.english) {
+        $('#english').classList.add('stale');
+        $('#original').textContent = current;
+      }
+      await sleep(70 + Math.random() * 70);
+    }
+    state.typing = false;
+  }
+
+  island.addEventListener('click', (event) => {
+    if (event.target.closest('button')) return;
+    if (state.layer === 'compact') show('home');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') show('compact');
+  });
+
+  document.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (action === 'demo') runDemo();
+    if (action === 'replace') replace();
+    if (action === 'home') show(state.layer === 'home' ? 'compact' : 'home');
+    if (action === 'future') {
+      const on = document.body.classList.toggle('future');
+      event.target.textContent = on ? 'Hide future features' : 'Show future features';
+      if (state.layer === 'compact') show('compact');
+    }
+    if (action === 'wallpaper') {
+      const light = document.body.classList.toggle('light');
+      event.target.textContent = light ? 'Dark wallpaper' : 'Light wallpaper';
+    }
+    if (action === 'pause') {
+      const paused = $('#status').classList.toggle('paused');
+      $('#state').classList.toggle('off', paused);
+      $('#state').textContent = paused ? 'Paused' : 'On';
+      event.target.textContent = paused ? 'Resume' : 'Pause';
+    }
+  });
+
+  show('compact');
+</script>
+</body>
+</html>

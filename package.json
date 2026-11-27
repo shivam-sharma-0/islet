@@ -1,0 +1,85 @@
+{
+  "name": "islet",
+  "productName": "Islet",
+  "version": "0.4.7",
+  "private": true,
+  "description": "Islet: a small island at the top of your Windows screen for live translation, Claude Code and Codex approvals, and quick notes.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "build:helper": "powershell -ExecutionPolicy Bypass -File helper/build.ps1",
+    "icons": "node scripts/make-icons.mjs",
+    "dist": "npm run build:helper && electron-builder --win nsis --x64",
+    "test:shell": "node scripts/e2e/island-shell.mjs",
+    "test:translation": "node scripts/e2e/translation.mjs",
+    "test:approvals": "node scripts/e2e/approvals.mjs",
+    "test:codex": "node scripts/e2e/codex.mjs",
+    "test:notes": "node scripts/e2e/notes.mjs",
+    "test:flicker": "node scripts/e2e/bubble-flicker.mjs",
+    "test:terminal": "node scripts/e2e/terminal.mjs",
+    "test:questions": "node scripts/e2e/questions.mjs"
+  },
+  "build": {
+    "appId": "app.islet.desktop",
+    "productName": "Islet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "helper/bin/IsletHelper.exe",
+        "to": "helper/IsletHelper.exe"
+      },
+      {
+        "from": "helper/bin/IsletHook.exe",
+        "to": "helper/IsletHook.exe"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Islet",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Islet-Setup-${version}.exe"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "electronDist": "node_modules/electron/dist"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.65.1"
+  }
+}

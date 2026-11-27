@@ -1,0 +1,68 @@
+:root {
+  --surface: #121216;
+  --raised: #1d1d23;
+  --rim: rgba(255, 255, 255, 0.12);
+  --text: #f5f5f7;
+  --muted: #8e8e98;
+  --accent: #8fd0ff;
+  --ink: #071a26;
+  --spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+body { font: 13px/1.45 var(--font); color: var(--text); }
+
+.bubble {
+  position: absolute;
+  left: 4px;
+  width: calc(100% - 8px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--rim), 0 10px 26px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s var(--ease), transform 0.3s var(--spring);
+}
+
+.bubble[data-placement="below"] { top: 4px; }
+.bubble[data-placement="above"] { bottom: 4px; transform: translateY(6px); }
+.bubble.show { opacity: 1; transform: none; }
+
+.phrase { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; transition: color 0.2s var(--ease); }
+.phrase.stale { color: var(--muted); }
+.phrase.error { font-size: 12.5px; font-weight: 500; color: #ffb07a; }
+
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+
+.label { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.chip { padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; color: var(--ink); background: var(--accent); }
+
+.button {
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 12px var(--font);
+  color: var(--ink);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.button:active { transform: scale(0.96); }
+.button:disabled { opacity: 0.4; cursor: default; }
+
+.listening { display: inline-flex; gap: 5px; padding: 6px 0; }
+.listening i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s ease-in-out infinite; }
+.listening i:nth-child(2) { animation-delay: 0.15s; }
+.listening i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
